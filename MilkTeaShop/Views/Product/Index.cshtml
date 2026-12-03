@@ -1,0 +1,34 @@
+﻿@model IEnumerable<MilkTeaShop.Models.Product>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+}
+
+<h2>Danh sách sản phẩm</h2>
+
+<p>
+    Xin chào, <b>@Session["FullName"]</b> |
+    @Html.ActionLink("Đăng xuất", "Logout", "Account")
+</p>
+
+<p>
+    @Html.ActionLink("Xem giỏ hàng", "Index", "Cart", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên sản phẩm</th>
+            <th>Giá tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.ActionLink(item.Name, "Details", new { id = item.ProductId })</td>
+                <td>@string.Format("{0:N0}", item.Price) đ</td>
+            </tr>
+        }
+    </tbody>
+</table>

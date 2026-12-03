@@ -1,0 +1,46 @@
+﻿@model MilkTeaShop.Models.Order
+
+@{
+    ViewBag.Title = "Hóa đơn";
+}
+
+<h2>Hóa đơn</h2>
+
+<p>
+    Mã hóa đơn: <b>@Model.OrderId</b><br />
+    Ngày thanh toán: <b>@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</b><br />
+    Khách hàng: <b>@Session["FullName"]</b>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên sản phẩm</th>
+            <th>Giá tiền</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model.OrderDetails)
+        {
+            <tr>
+                <td>@d.Product.Name</td>
+                <td>@string.Format("{0:N0}", d.Price) đ</td>
+                <td>@d.Quantity</td>
+                <td>@string.Format("{0:N0}", d.Price * d.Quantity) đ</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="3" style="text-align:right">Tổng tiền thanh toán</th>
+            <th>@string.Format("{0:N0}", Model.TotalAmount) đ</th>
+        </tr>
+    </tfoot>
+</table>
+
+<p>
+    @Html.ActionLink("Tiếp tục mua hàng", "Index", "Product", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Đăng xuất", "Logout", "Account", null, new { @class = "btn btn-default" })
+</p>

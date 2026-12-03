@@ -1,0 +1,30 @@
+﻿@model MilkTeaShop.Models.Product
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<h2>Chi tiết sản phẩm</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th style="width:180px">Tên sản phẩm</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Giá tiền</th>
+        <td>@string.Format("{0:N0}", Model.Price) đ</td>
+    </tr>
+    <tr>
+        <th>Mô tả chi tiết</th>
+        <td>@Model.Description</td>
+    </tr>
+</table>
+
+@using (Html.BeginForm("Add", "Cart", FormMethod.Post))
+{
+    <input type="hidden" name="id" value="@Model.ProductId" />
+    <button type="submit" class="btn btn-success">Cho vào giỏ hàng</button>
+    @Html.ActionLink("Xem giỏ hàng", "Index", "Cart", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Quay lại danh sách", "Index", "Product", null, new { @class = "btn btn-default" })
+}
