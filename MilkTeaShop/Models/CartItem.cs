@@ -1,6 +1,6 @@
 ﻿namespace MilkTeaShop.Models
 {
-    // Mot dong trong gio hang (luu trong Session, khong co bang trong DB)
+
     public class CartItem
     {
         public int ProductId { get; set; }
