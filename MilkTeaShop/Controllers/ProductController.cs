@@ -6,19 +6,17 @@ using MilkTeaShop.Models;
 
 namespace MilkTeaShop.Controllers
 {
-    [AuthorizeLogin]   // chua dang nhap thi bi day ve trang Login
+    [AuthorizeLogin]  
     public class ProductController : Controller
     {
         private MilkTeaContext db = new MilkTeaContext();
 
-        // Man hinh danh sach san pham
         public ActionResult Index()
         {
             var list = db.Products.OrderBy(p => p.ProductId).ToList();
             return View(list);
         }
 
-        // Man hinh chi tiet san pham
         public ActionResult Details(int? id)
         {
             if (id == null)
