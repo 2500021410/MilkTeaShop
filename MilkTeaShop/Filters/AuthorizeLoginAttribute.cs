@@ -3,7 +3,6 @@ using System.Web.Routing;
 
 namespace MilkTeaShop.Filters
 {
-    // Gan [AuthorizeLogin] len Controller/Action can dang nhap moi vao duoc
     public class AuthorizeLoginAttribute : ActionFilterAttribute
     {
         public override void OnActionExecuting(ActionExecutingContext filterContext)
