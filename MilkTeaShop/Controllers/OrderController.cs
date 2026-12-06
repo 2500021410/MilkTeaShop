@@ -14,7 +14,6 @@ namespace MilkTeaShop.Controllers
     {
         private MilkTeaContext db = new MilkTeaContext();
 
-        // Thanh toan: ghi gio hang trong Session vao DB, xoa gio, chuyen sang hoa don
         [HttpPost]
         public ActionResult Checkout()
         {
@@ -36,20 +35,20 @@ namespace MilkTeaShop.Controllers
                 order.OrderDetails.Add(new OrderDetail
                 {
                     ProductId = i.ProductId,
-                    Price = i.Price,          // luu gia tai thoi diem mua
+                    Price = i.Price,         
                     Quantity = i.Quantity
                 });
             }
 
             db.Orders.Add(order);
-            db.SaveChanges();                 // luu Orders + OrderDetails trong 1 giao dich
+            db.SaveChanges();                
 
-            Session.Remove("Cart");           // thanh toan xong thi xoa gio hang
+            Session.Remove("Cart");          
 
             return RedirectToAction("Invoice", new { id = order.OrderId });
         }
 
-        // Man hinh hoa don (chi xem duoc hoa don cua chinh minh)
+
         public ActionResult Invoice(int? id)
         {
             if (id == null)

@@ -11,7 +11,6 @@ namespace MilkTeaShop.Controllers
     {
         private MilkTeaContext db = new MilkTeaContext();
 
-        // Lay gio hang tu Session, chua co thi tao moi
         private List<CartItem> GetCart()
         {
             var cart = Session["Cart"] as List<CartItem>;
@@ -23,13 +22,11 @@ namespace MilkTeaShop.Controllers
             return cart;
         }
 
-        // Man hinh gio hang
         public ActionResult Index()
         {
             return View(GetCart());
         }
 
-        // Cho vao gio hang (goi tu trang chi tiet san pham)
         [HttpPost]
         public ActionResult Add(int id)
         {
@@ -52,13 +49,13 @@ namespace MilkTeaShop.Controllers
             }
             else
             {
-                item.Quantity++;   // san pham da co thi tang so luong
+                item.Quantity++;  
             }
 
             return RedirectToAction("Index");
         }
 
-        // Go bo san pham khoi gio hang
+
         [HttpPost]
         public ActionResult Remove(int id)
         {
