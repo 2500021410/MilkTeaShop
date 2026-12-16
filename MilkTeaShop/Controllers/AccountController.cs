@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Data.Entity.Core;
+using System.Linq;
 using System.Web.Mvc;
 using MilkTeaShop.Models;
 
@@ -20,19 +21,28 @@ namespace MilkTeaShop.Controllers
         [HttpPost]
         public ActionResult Login(string username, string password)
         {
-
-            var u = db.Users.FirstOrDefault(x => x.Username == username
-                                              && x.Password == password);
-
-            if (u == null)
+            try
             {
-                ViewBag.Error = "Sai tên đăng nhập hoặc mật khẩu.";
+                var u = db.Users.FirstOrDefault(x => x.Username == username
+                                                  && x.Password == password);
+
+                if (u == null)
+                {
+                    ViewBag.Error = "Sai tên đăng nhập hoặc mật khẩu.";
+                    return View();
+                }
+
+                Session["UserId"] = u.UserId;
+                Session["FullName"] = u.FullName;
+                return RedirectToAction("Index", "Product");
+            }
+            catch (EntityException)
+            {
+                // Không mở được kết nối tới SQL Server / chưa có database
+                ViewBag.Error = "Không kết nối được cơ sở dữ liệu. "
+                              + "Hãy chạy file Database/setup_2500021410.sql trên SQL Server localhost, rồi tải lại trang.";
                 return View();
             }
-
-            Session["UserId"] = u.UserId;
-            Session["FullName"] = u.FullName;
-            return RedirectToAction("Index", "Product");
         }
 
         public ActionResult Logout()

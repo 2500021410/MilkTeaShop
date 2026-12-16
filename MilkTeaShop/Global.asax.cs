@@ -12,6 +12,7 @@ namespace MilkTeaShop
     {
         protected void Application_Start()
         {
+            DbSetup.EnsureCreated();
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
